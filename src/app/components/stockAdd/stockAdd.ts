@@ -12,6 +12,7 @@ export class StockAdd {
 
   public name = signal("Gafete");
   public cuantity = signal(10);
+  public existence = signal(10);
 
   OnNewStock = output<Stock>();
 
@@ -19,7 +20,8 @@ export class StockAdd {
     const newStock: Stock = {
       id: Math.floor(Math.random() * 100),
       name: this.name(),
-      cuantity: this.cuantity()
+      cuantity: this.cuantity(),
+      existence: this.existence()
     }
 
     this.OnNewStock.emit(newStock);
@@ -29,5 +31,6 @@ export class StockAdd {
   resetInputs(){
     this.name.set('');
     this.cuantity.set(0);
+    this.existence.set(0);
   }
 }

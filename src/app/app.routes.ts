@@ -14,7 +14,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/reactive-forms/reactive-forms')
   },
   {
+    path: 'reactiveStock',
+    loadComponent: () => import('./pages/reactive-stock/reactive-stock')
+  },
+  {
     path: '**',
-    redirectTo: 'reactive'
+    redirectTo: 'reactiveStock'
   }
 ];

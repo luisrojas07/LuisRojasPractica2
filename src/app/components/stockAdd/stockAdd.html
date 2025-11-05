@@ -24,6 +24,18 @@
   #txtCuantity>
 </div>
 
+<div>
+  <h5>Existencias: {{ this.existence() }}</h5>
+  <input 
+  type="number" 
+  class="form-control" 
+  placeholder="existencias" 
+  [value]="this.existence()"
+  (change)="this.existence.set(txtExistence.valueAsNumber)" 
+  (input)="this.existence.set(txtExistence.valueAsNumber)"
+  #txtExistence>
+</div>
+
 <button class="btn btn-primary mt-5" (click)="addStock()">
   Agregar
 </button>

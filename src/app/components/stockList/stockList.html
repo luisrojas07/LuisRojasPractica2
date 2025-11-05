@@ -5,12 +5,17 @@
   @if(stock.cuantity > 2){
   <li>
     {{ stock.name }}
-    -
+    :
     <strong 
       [class.text-danger]="stock.cuantity < 10" 
       [class.text-success]="stock.cuantity >= 10">
       {{ stock.cuantity }}
     </strong>
+    | 
+    <strong>Existencias</strong>
+    :
+    {{stock.existence}}
+    
   </li>
   }
   @else {

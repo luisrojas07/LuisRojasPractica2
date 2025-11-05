@@ -1,0 +1,129 @@
+<!--p>stockAddReactive works!</p-->
+<h3  class="mb-5">{{ stockAddTitle() }}</h3>
+
+<!--div class="mb-5">
+  <h5 >Desde el signal 2: {{ this.name() }}</h5>
+  <input 
+    type="text" 
+    class="form-control" 
+    placeholder="Nombre" 
+    [value]="this.name()"
+    (change)="this.name.set(txtName.value)" 
+    (input)="this.name.set(txtName.value)"
+    #txtName>
+</div>
+
+<div>
+  <h5>Cantidad: {{ this.cuantity() }}</h5>
+  <input 
+  type="number" 
+  class="form-control" 
+  placeholder="Cantidad" 
+  [value]="this.cuantity()"
+  (change)="this.cuantity.set(+txtCuantity.value)" 
+  (input)="this.cuantity.set(txtCuantity.valueAsNumber)"
+  #txtCuantity>
+</div>
+
+<div>
+  <h5>Existencias: {{ this.existence() }}</h5>
+  <input 
+  type="number" 
+  class="form-control" 
+  placeholder="existencias" 
+  [value]="this.existence()"
+  (change)="this.existence.set(txtExistence.valueAsNumber)" 
+  (input)="this.existence.set(txtExistence.valueAsNumber)"
+  #txtExistence>
+</div-->
+
+<!--h2>Formularios Reactivos</h2-->
+
+<div class="row container">
+  <div class="col">
+    <form autocomplete="off" [formGroup]="myForm">
+
+      <div class="mb-3 row">
+        <label>Desde el signal 2: {{ this.name() }}</label>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Nombre" formControlName="name"
+            [value]="this.name()"  
+            (change)="this.name.set(txtName.value)" 
+            (input)="this.name.set(txtName.value)"
+            #txtName>
+          
+          <!--span class=" form-text text-danger">Mensaje de error</span-->
+        </div>
+      </div>
+
+      <div class="mb-3 row">
+        <label>Cantidad</label>
+        <div class="col">
+          <input type="number" class="form-control" placeholder="Cantidad" formControlName="cuantity"
+            [value]="this.cuantity()"
+            (change)="this.cuantity.set(+txtCuantity.value)" 
+            (input)="this.cuantity.set(txtCuantity.valueAsNumber)"
+            #txtCuantity>
+        </div>
+      </div>
+
+      <div class="mb-3 row">
+        <label>Existencia</label>
+        <div class="col">
+          <input type="number" class="form-control" placeholder="Existencia" formControlName="existance"
+            [value]="this.existence()"
+            (change)="this.existence.set(txtExistence.valueAsNumber)" 
+            (input)="this.existence.set(txtExistence.valueAsNumber)"
+            #txtExistence>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <button type="submit" class="btn btn-primary" (click)="addStock()">
+            Guardar.
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col">
+    <span>Valid</span>
+    <pre>{{ myForm.valid | json }}</pre>
+
+    <span>Pristine</span>
+    <pre>{{ myForm.pristine | json }}</pre>
+
+    <span>Touched</span>
+    <pre>{{ myForm.touched | json }}</pre>
+
+    <span>Value</span>
+    <pre>{{ myForm.value | json }}</pre>
+  </div>
+
+  <div class="col">
+    <span>Errors product</span>
+    <pre>{{ myForm.controls.name.errors | json }}</pre>
+
+    <span>Errors cuantity</span>
+    <pre>{{ myForm.controls.cuantity.errors | json }}</pre>
+
+    <span>Errors existance</span>
+    <pre>{{ myForm.controls.existance.errors | json }}</pre>
+  </div>
+
+  <div class="col">
+    <span>Value product</span>
+    <pre>{{ myForm.controls.name.value| json }}</pre>
+
+    <span>Value cuantity</span>
+    <pre>{{ myForm.controls.cuantity.value| json }}</pre>
+
+    <span>Value existance</span>
+    <pre>{{ myForm.controls.existance.value| json }}</pre>
+  </div>
+</div>
